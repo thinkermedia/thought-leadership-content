@@ -76,6 +76,7 @@ var Q=SPEC.questions, TOTAL=Q.length;
 var params=new URLSearchParams(location.search);
 var REF=(params.get('ref')||(DEMO?'TEST_PREVIEW':'')).trim().replace(/[^A-Za-z0-9_\-]/g,'');
 var IS_TEST=/^TEST/i.test(REF);
+var DEBUG=IS_TEST&&params.get('debug')==='1';
 var SOURCE=IS_TEST?'TEST':(/^CL/i.test(REF)?'Client contacts':'TMG panel');
 var KEY='cc27_state_'+REF, DONEKEY='cc27_done_'+REF, OPENKEY='cc27_open_'+REF;
 var S=null, openRow=0, busy=false;
@@ -238,7 +239,7 @@ function get(action,p){
 }
 function post(payload){
   if(DEMO){try{console.log('DEMO payload',payload)}catch(e){}return Promise.resolve(null)}
-  if(IS_TEST){
+  if(DEBUG){
     return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
       .then(function(r){return r.text()}).then(function(t){try{return JSON.parse(t)}catch(e){return {ok:false,error:'Server did not return JSON. Check deployment access (Anyone) and that the latest Code.gs is deployed.'}}})
       .catch(function(e){return {ok:false,error:'Request blocked or failed ('+e+'). Check deployment access (Anyone) and the web app URL.'}});
@@ -257,7 +258,7 @@ function finish(status,reason){
     if(!IS_TEST)sv(DONEKEY,'1');
     S=null;
     if(status==='Complete')screenText('',SPEC.end);else screenText('',SPEC.screen);
-    if(IS_TEST&&!DEMO){var ok=res&&res.ok;$('app').innerHTML+='<p style="font-size:12px;color:'+(ok?'#1D5A9E':'#B14343')+'">TEST: '+(ok?'saved to sheet (status '+esc(status)+')':'NOT saved. '+esc(res&&res.error||'No reply'))+'</p>'}
+    if(DEBUG&&!DEMO){var ok=res&&res.ok;$('app').innerHTML+='<p style="font-size:12px;color:'+(ok?'#1D5A9E':'#B14343')+'">TEST: '+(ok?'saved to sheet (status '+esc(status)+')':'NOT saved. '+esc(res&&res.error||'No reply'))+'</p>'}
     window.scrollTo(0,0);
   });
 }
