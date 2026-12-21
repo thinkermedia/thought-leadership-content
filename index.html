@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex, nofollow">
+<title>Generative AI in Content Survey</title>
+<style>
+:root{--white:#FFFFFF;--paper:#F3F7FC;--blue-deep:#0A2E55;--blue:#1D5A9E;--blue-mid:#2E6FB8;--blue-soft:#EAF2FB;--blue-line:#CBDCEE;--ink:#152A44;--muted:#5C7089;--gold:#B8954A;--danger:#B14343}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:radial-gradient(circle at 20% 15%,#FFFFFF 0%,#EAF1FA 55%,#DDE9F6 100%);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-text-size-adjust:100%}
+.wrap{width:100%;max-width:680px}
+.brandbar{display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.brand{font-family:'Crimson Text',serif;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.bar{height:3px;width:100%;background:var(--blue-line);border-radius:3px;margin-bottom:28px;overflow:hidden}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--blue-mid),var(--blue-deep));width:0;transition:width .35s ease}
+.card{background:var(--white);border:1px solid var(--blue-line);border-radius:14px;padding:36px 34px;box-shadow:0 20px 50px rgba(10,46,85,.1)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-mid);font-weight:600;margin:0 0 10px}
+h1{font-family:'Crimson Text',serif;font-size:27px;line-height:1.4;font-weight:600;color:var(--blue-deep);margin:0 0 14px}
+h2{font-family:'Crimson Text',serif;font-size:23px;line-height:1.4;font-weight:600;color:var(--blue-deep);margin:0 0 18px}
+p{margin:0 0 16px;font-size:15px;line-height:1.7;color:var(--ink)}
+.def{background:var(--blue-soft);border-left:3px solid var(--blue);padding:10px 14px;border-radius:6px;margin:0 0 18px;font-size:13.5px;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{position:relative;display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:9px;border:1px solid var(--blue-line);background:var(--white);cursor:pointer;transition:all .15s ease;font-size:15px;line-height:1.45;color:var(--ink);min-height:48px}
+.opt:hover{border-color:var(--blue-mid);background:var(--blue-soft)}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt input,.sc input{position:absolute;opacity:0;pointer-events:none}
+.marker{flex:0 0 auto;width:18px;height:18px;border-radius:4px;border:1.5px solid var(--blue-line);margin-top:2px;display:flex;align-items:center;justify-content:center}
+.opt.radio .marker{border-radius:50%}
+.opt.sel .marker{border-color:var(--blue);background:var(--blue)}
+.opt.sel .marker::after{content:'';width:8px;height:8px;background:var(--white);border-radius:2px}
+.opt.radio.sel .marker::after{border-radius:50%}
+.opt span{flex:1}
+.spec{margin:-4px 0 4px 30px}
+.spec input[type=text],textarea{width:100%;font-family:'Inter',sans-serif;font-size:15px;padding:12px 14px;border:1px solid var(--blue-line);border-radius:9px;background:var(--paper);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.msg{color:var(--danger);font-size:13px;min-height:18px;margin:10px 0 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+button{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;border-radius:8px;padding:12px 26px;border:none;cursor:pointer;transition:all .15s ease;min-height:46px}
+.btn{background:linear-gradient(120deg,var(--blue-mid),var(--blue-deep));color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.35;cursor:not-allowed;filter:none}
+.ghost{background:transparent;color:var(--muted);border:1px solid var(--blue-line)}
+.ghost:hover{color:var(--blue-deep);border-color:var(--blue-mid)}
+.hide{visibility:hidden}
+.acc{border:1px solid var(--blue-line);border-radius:9px;margin-bottom:10px;background:#fff;overflow:hidden}
+.acc.open{border-color:var(--blue)}
+.acc-h{width:100%;text-align:left;background:transparent;border:0;border-radius:0;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:600;font-size:14.5px;color:var(--blue-deep)}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--paper);color:var(--muted);white-space:nowrap}
+.chip.done{background:var(--blue-soft);color:var(--blue-deep)}
+.acc-b{padding:4px 16px 16px;display:grid;grid-template-columns:repeat(5,1fr) 14px 1fr;gap:8px;align-items:stretch}
+.sc{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--blue-line);border-radius:7px;padding:10px 4px;cursor:pointer;font-size:13px;min-height:52px;background:#fff;color:var(--ink)}
+.sc:hover{border-color:var(--blue-mid)}
+.sc.sel{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep);font-weight:600}
+.sep{border-left:1px dashed var(--blue-line);margin:4px 6px}
+.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}
+@media(max-width:600px){body{padding:16px}.card{padding:26px 20px}h2{font-size:20px}.acc-b{grid-template-columns:1fr}.sep{border-left:0;border-top:1px dashed var(--blue-line);margin:2px 0;height:1px}.sc{justify-content:flex-start;text-align:left;padding:12px 14px;font-size:14px;min-height:46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar" id="brandbar"><div class="brand">Thinker Media Group</div></div>
+  <div class="bar" id="barwrap" style="display:none"><b id="bar"></b></div>
+  <div class="card" id="app"></div>
+  <div class="foot">All responses are confidential and reported only in aggregate.</div>
+</div>
+<script>
+(function(){
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbxlDO3Au93LrpjIJmnwqX5BHXtCc7yV3Mo9MB3FUF5Y65UgHM2X5ufq8QO-vhpvJt3-/exec';
+var DEMO=SCRIPT_URL.indexOf('PASTE')===0;
+var SPEC={"intro": ["Thank you for your interest in this survey. Thinker Media Group is conducting this research on behalf of a client, on how organisations are using generative AI in content creation and thought leadership.", "The survey takes approximately 8 to 9 minutes to complete. Participation is voluntary and you may stop at any time. There are no right or wrong answers. Your responses are confidential and will be reported only in aggregate, never at an individual or company level.", "Click Next to begin."], "screen": ["Thank you for your interest in this survey. We appreciate you taking the time to participate. Unfortunately, you do not qualify for this study at this moment."], "end": ["Thank you for your participation. Your responses have been recorded.", "We appreciate the time and thought you have given to this survey. You may now close this window."], "questions": [{"id": "Q1", "n": 1, "section": "Section 1 - Screening and profile", "type": "single", "text": "Region", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "North America", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Western Europe", "exclusive": false, "screenout": false, "other": false}, {"code": 97, "label": "Other", "exclusive": false, "screenout": true, "other": false}]}, {"id": "Q2", "n": 2, "section": "Section 1 - Screening and profile", "type": "single", "text": "In which country are you primarily based?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "United States", "exclusive": false, "screenout": false, "other": false, "region": 1}, {"code": 2, "label": "Canada", "exclusive": false, "screenout": false, "other": false, "region": 1}, {"code": 3, "label": "Mexico", "exclusive": false, "screenout": false, "other": false, "region": 1}, {"code": 4, "label": "United Kingdom", "exclusive": false, "screenout": false, "other": false, "region": 2}, {"code": 5, "label": "France", "exclusive": false, "screenout": false, "other": false, "region": 2}, {"code": 6, "label": "Germany", "exclusive": false, "screenout": false, "other": false, "region": 2}, {"code": 7, "label": "Nordics (Denmark, Finland, Iceland, Norway, Sweden)", "exclusive": false, "screenout": false, "other": false, "region": 2}]}, {"id": "Q3", "n": 3, "section": "Section 1 - Screening and profile", "type": "single", "text": "Company size", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "<500 employees", "exclusive": false, "screenout": true, "other": false}, {"code": 2, "label": "500-5,000", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "5,000-20,000", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "20,000+", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q4", "n": 4, "section": "Section 1 - Screening and profile", "type": "single", "text": "Seniority", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Head", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Director", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Senior Director", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "VP", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "SVP", "exclusive": false, "screenout": false, "other": false}, {"code": 6, "label": "C-suite", "exclusive": false, "screenout": false, "other": false}, {"code": 97, "label": "Other", "exclusive": false, "screenout": true, "other": false}]}, {"id": "Q5", "n": 5, "section": "Section 1 - Screening and profile", "type": "single", "text": "Which of the following best describes your primary role?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Thought leadership", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Editorial", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Research/insights", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Marketing/communications", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Strategy", "exclusive": false, "screenout": false, "other": false}, {"code": 97, "label": "Other", "exclusive": false, "screenout": true, "other": false}]}, {"id": "Q6", "n": 6, "section": "Section 1 - Screening and profile", "type": "single", "text": "Industry", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Technology", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Telecommunications", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Professional services", "exclusive": false, "screenout": false, "other": false}, {"code": 97, "label": "Other", "exclusive": false, "screenout": true, "other": false}]}, {"id": "Q7", "n": 7, "section": "Section 2 - Current use of Generative AI", "type": "single", "text": "How would you describe your organisation's overall adoption of generative AI for content-related work?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "We use it extensively across many content workflows", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "We use it selectively for specific tasks", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "We are experimenting with limited pilots", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "We are evaluating but not actively using it", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "We are not using it at all", "exclusive": false, "screenout": true, "other": false}]}, {"id": "Q8", "n": 8, "section": "Section 2 - Current use of Generative AI", "type": "multi", "text": "Which of the following tasks do you currently use generative AI for? (Select all that apply)", "def": null, "max": null, "rand": true, "otherText": true, "opts": [{"code": 1, "label": "Style or tone-of-voice guides", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Data analysis or synthesis", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Research summaries", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Idea generation/brainstorming", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Briefs", "exclusive": false, "screenout": false, "other": false}, {"code": 6, "label": "SEO tasks", "exclusive": false, "screenout": false, "other": false}, {"code": 7, "label": "Outline development", "exclusive": false, "screenout": false, "other": false}, {"code": 8, "label": "First-draft text generation", "exclusive": false, "screenout": false, "other": false}, {"code": 9, "label": "Editorial rewrites/style adjustments", "exclusive": false, "screenout": false, "other": false}, {"code": 10, "label": "Visual content (images/charts)", "exclusive": false, "screenout": false, "other": false}, {"code": 11, "label": "Compliance reviews", "exclusive": false, "screenout": false, "other": false}, {"code": 12, "label": "Repurposing one piece of content into multiple formats/channels", "exclusive": false, "screenout": false, "other": false}, {"code": 13, "label": "Personalising or localising content for different audience segments", "exclusive": false, "screenout": false, "other": false}, {"code": 97, "label": "Other (please specify)", "exclusive": false, "screenout": false, "other": true}, {"code": 98, "label": "None of these currently", "exclusive": true, "screenout": false, "other": false}]}, {"id": "Q9", "n": 9, "section": "Section 2 - Current use of Generative AI", "type": "single", "text": "On average, what percentage of your team's published or otherwise publicly facing content output (across all formats) now involves GenAI in some capacity?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "0%", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "1-25%", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "26-50%", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "51-75%", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "76-100%", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q10", "n": 10, "section": "Section 2 - Current use of Generative AI", "type": "multi", "text": "What types of content have you created entirely or in part using GenAI?", "def": null, "max": null, "rand": true, "otherText": true, "opts": [{"code": 1, "label": "Long-form thought leadership", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Articles", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Blog posts", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Case studies", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Infographics", "exclusive": false, "screenout": false, "other": false}, {"code": 6, "label": "Email marketing (EDMs)", "exclusive": false, "screenout": false, "other": false}, {"code": 7, "label": "Videos/films", "exclusive": false, "screenout": false, "other": false}, {"code": 8, "label": "Podcasts", "exclusive": false, "screenout": false, "other": false}, {"code": 9, "label": "LinkedIn posts", "exclusive": false, "screenout": false, "other": false}, {"code": 10, "label": "Other social posts", "exclusive": false, "screenout": false, "other": false}, {"code": 97, "label": "Other (please specify)", "exclusive": false, "screenout": false, "other": true}]}, {"id": "Q11", "n": 11, "section": "Section 2 - Current use of Generative AI", "type": "multi", "text": "When using GenAI tools, which types do you rely on? (Select all that apply)", "def": null, "max": null, "rand": true, "otherText": false, "opts": [{"code": 1, "label": "Public LLMs (e.g. ChatGPT, Claude, Gemini)", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Enterprise/secured instances of public LLMs", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Proprietary/company-built AI tools", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "AI features embedded in software (e.g. Microsoft Copilot, Adobe, Salesforce)", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Not sure", "exclusive": true, "screenout": false, "other": false}]}, {"id": "Q12", "n": 12, "section": "Section 2 - Current use of Generative AI", "type": "single", "text": "Does your organisation currently use AI agents?", "def": "AI agents are systems that autonomously complete multi-step tasks, such as researching, drafting and routing content, with minimal step-by-step human prompting.", "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Yes, in full use", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Yes, piloting", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Evaluating, not yet using", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "No plans currently", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Not sure", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q13", "n": 13, "section": "Section 2 - Current use of Generative AI", "type": "multi", "text": "What are your primary goals when using GenAI for content creation? (Select up to three)", "def": null, "max": 3, "rand": true, "otherText": true, "opts": [{"code": 1, "label": "Increasing speed", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Reducing cost", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Scaling production volumes", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Improving content quality", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Supporting non-experts with writing", "exclusive": false, "screenout": false, "other": false}, {"code": 6, "label": "Reducing reliance on external agencies", "exclusive": false, "screenout": false, "other": false}, {"code": 7, "label": "Experimentation/innovation", "exclusive": false, "screenout": false, "other": false}, {"code": 8, "label": "Reducing team workload", "exclusive": false, "screenout": false, "other": false}, {"code": 97, "label": "Other (please specify)", "exclusive": false, "screenout": false, "other": true}]}, {"id": "Q14", "n": 14, "section": "Section 2 - Current use of Generative AI", "type": "single", "text": "How important is visibility in AI search (ChatGPT, Perplexity, Google AI Overviews, etc.) to your content strategy?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "It's a primary driver of our content strategy", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "It's a significant factor we actively plan for", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "We're aware of it but not actively optimising for it", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Not a factor in our strategy", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Not sure what this is", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q15", "n": 15, "section": "Section 3 - Quality, limitations and risks", "type": "single", "text": "How would you rate the quality of GenAI-produced content for thought leadership today?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Excellent", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Good", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Adequate", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Poor", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Not suitable for thought leadership", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q16", "n": 16, "section": "Section 3 - Quality, limitations and risks", "type": "grid", "text": "How would you rate GenAI's strength or weakness on each of the following when applied to thought leadership?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [], "rows": ["Originality/differentiated POVs", "Emotional intelligence/audience understanding", "Speed (time taken)", "Cost efficiency", "Accuracy and fact checking", "Brand and tone alignment", "Handling of ethical and compliance issues", "Working with proprietary or sensitive data", "Consistency"], "scale": [{"code": 1, "label": "Very strong"}, {"code": 2, "label": "Strong"}, {"code": 3, "label": "Neutral"}, {"code": 4, "label": "Weak"}, {"code": 5, "label": "Very weak"}, {"code": 99, "label": "Not sure"}]}, {"id": "Q17", "n": 17, "section": "Section 3 - Quality, limitations and risks", "type": "multi", "text": "Has your organisation experienced any errors or challenges when using GenAI for content? (Select all that apply)", "def": null, "max": null, "rand": true, "otherText": false, "opts": [{"code": 1, "label": "Hallucinations or fabricated facts", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Outdated or incorrect data", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Bias or inappropriate language", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Generic or lowest-common-denominator content", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Inconsistent tone of voice", "exclusive": false, "screenout": false, "other": false}, {"code": 6, "label": "Brand or reputational risk", "exclusive": false, "screenout": false, "other": false}, {"code": 7, "label": "Legal and compliance concerns", "exclusive": false, "screenout": false, "other": false}, {"code": 98, "label": "No significant issues", "exclusive": true, "screenout": false, "other": false}]}, {"id": "Q18", "n": 18, "section": "Section 3 - Quality, limitations and risks", "type": "single", "text": "How much human editing or oversight does GenAI-generated content typically require?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Almost none", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Light editing", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Moderate editing", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Heavy editing", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Complete rework - more effort than starting from scratch", "exclusive": false, "screenout": false, "other": false}, {"code": 98, "label": "I am not close to this process", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q19", "n": 19, "section": "Section 3 - Quality, limitations and risks", "type": "single", "text": "How much do you trust GenAI to produce accurate and reliable content without human intervention?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Fully trust it", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Mostly trust it", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Neutral", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Mostly distrust it", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Do not trust it at all", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q20", "n": 20, "section": "Section 4 - Transparency and audience trust", "type": "single", "text": "Do you disclose to your audience when GenAI has been used to help create thought leadership or other content?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Always", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Most of the time", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Rarely", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Never", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Not sure", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q21", "n": 21, "section": "Section 4 - Transparency and audience trust", "type": "single", "text": "How has the wider, industry-level rise of AI-generated content affected your audience's trust in your company's thought leadership content?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Significantly increased", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Somewhat increased", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "No noticeable change", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Somewhat decreased", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Significantly decreased", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Haven't assessed this", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q22", "n": 22, "section": "Section 5 - Workflow and comparing human vs. GenAI contributions", "type": "multi", "text": "For a flagship thought-leadership report, which parts of the workflow could you confidently automate with GenAI today? (Select all that apply)", "def": null, "max": null, "rand": true, "otherText": false, "opts": [{"code": 1, "label": "Topic ideation", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Background research summaries", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Interview preparation questions", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Drafting outlines", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Drafting full sections", "exclusive": false, "screenout": false, "other": false}, {"code": 6, "label": "Editing/rewrites", "exclusive": false, "screenout": false, "other": false}, {"code": 7, "label": "Fact checking", "exclusive": false, "screenout": false, "other": false}, {"code": 8, "label": "Creating graphics or visuals", "exclusive": false, "screenout": false, "other": false}, {"code": 9, "label": "Full draft via agentic workflow (multi-step, minimal manual prompting)", "exclusive": false, "screenout": false, "other": false}, {"code": 98, "label": "None - thought leadership must be human-led", "exclusive": true, "screenout": false, "other": false}]}, {"id": "Q23", "n": 23, "section": "Section 5 - Workflow and comparing human vs. GenAI contributions", "type": "single", "text": "In your organisation, who typically has final responsibility for approving AI-assisted content?", "def": null, "max": null, "rand": true, "otherText": true, "opts": [{"code": 1, "label": "Senior editor/editorial lead", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Subject matter expert", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Marketing/communications leader", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Legal/compliance team", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Individual contributor", "exclusive": false, "screenout": false, "other": false}, {"code": 6, "label": "Chief AI Officer or other dedicated AI role", "exclusive": false, "screenout": false, "other": false}, {"code": 97, "label": "Other (please specify)", "exclusive": false, "screenout": false, "other": true}, {"code": 98, "label": "No formal process", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q24", "n": 24, "section": "Section 5 - Workflow and comparing human vs. GenAI contributions", "type": "single", "text": "How has GenAI changed the amount of time your team spends on content creation tasks?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Significant reduction", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Some reduction", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "No real change", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Time has increased", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Not sure", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q25", "n": 25, "section": "Section 5 - Workflow and comparing human vs. GenAI contributions", "type": "multi", "text": "You said AI has reduced the time your team spends on content creation. What is your team now doing with the time saved? (Select all that apply)", "def": null, "max": null, "rand": true, "otherText": false, "opts": [{"code": 1, "label": "Produced more content at the same quality bar", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Reallocated time to strategy, research or audience insight", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Invested the saved time in fewer, higher-quality flagship pieces", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Reduced the size of the content team", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Haven't decided/not sure", "exclusive": true, "screenout": false, "other": false}]}, {"id": "Q26", "n": 26, "section": "Section 5 - Workflow and comparing human vs. GenAI contributions", "type": "multi", "text": "Which areas still require the most human involvement despite GenAI adoption? (Select up to three)", "def": null, "max": 3, "rand": true, "otherText": false, "opts": [{"code": 1, "label": "Developing original ideas and perspectives", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Industry expertise and applied insight", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Deep research", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Structuring arguments and narratives", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Tone and brand voice", "exclusive": false, "screenout": false, "other": false}, {"code": 6, "label": "Interviews and stakeholder engagement", "exclusive": false, "screenout": false, "other": false}, {"code": 7, "label": "Executive and other stakeholder sign-offs", "exclusive": false, "screenout": false, "other": false}, {"code": 8, "label": "Compliance", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q27", "n": 27, "section": "Section 6 - Future outlook", "type": "single", "text": "Over the next 12 months, how do you expect your organisation's use of GenAI for content to change?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Increase significantly", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Increase moderately", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Stay the same", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Decrease", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Not sure", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q28", "n": 28, "section": "Section 6 - Future outlook", "type": "single", "text": "Over the next 3 years, what role do you expect GenAI to play in thought-leadership content?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Core creator of content", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Collaborator alongside humans", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "Primarily a drafting or support tool", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "Used selectively for low-risk tasks", "exclusive": false, "screenout": false, "other": false}, {"code": 5, "label": "Minimal role", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Unsure", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q29", "n": 29, "section": "Section 6 - Future outlook", "type": "single", "text": "Do you expect GenAI tools to replace any roles in your content or thought-leadership teams within the next 3 years?", "def": null, "max": null, "rand": false, "otherText": false, "opts": [{"code": 1, "label": "Yes - multiple roles", "exclusive": false, "screenout": false, "other": false}, {"code": 2, "label": "Yes - one role", "exclusive": false, "screenout": false, "other": false}, {"code": 3, "label": "No - roles will evolve but not disappear", "exclusive": false, "screenout": false, "other": false}, {"code": 4, "label": "No - entirely unlikely", "exclusive": false, "screenout": false, "other": false}, {"code": 99, "label": "Not sure", "exclusive": false, "screenout": false, "other": false}]}, {"id": "Q30", "n": 30, "section": "Section 7 - Open-ended", "type": "open", "text": "In your own words, what is the biggest benefit GenAI has brought to your thought-leadership or content operations?", "def": null, "max": null, "rand": false, "otherText": false, "opts": []}, {"id": "Q31", "n": 31, "section": "Section 7 - Open-ended", "type": "open", "text": "What is your biggest concern or frustration with GenAI in content creation today?", "def": null, "max": null, "rand": false, "otherText": false, "opts": []}]};
+var Q=SPEC.questions, TOTAL=Q.length;
+var params=new URLSearchParams(location.search);
+var REF=(params.get('ref')||(DEMO?'TEST_PREVIEW':'')).trim().replace(/[^A-Za-z0-9_\-]/g,'');
+var IS_TEST=/^TEST/i.test(REF);
+var SOURCE=IS_TEST?'TEST':(/^CL/i.test(REF)?'Client contacts':'TMG panel');
+var KEY='cc27_state_'+REF, DONEKEY='cc27_done_'+REF, OPENKEY='cc27_open_'+REF;
+var S=null, openRow=0, busy=false;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function rm(k){try{localStorage.removeItem(k)}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qById(id){return Q.filter(function(q){return q.id===id})[0]}
+function save(){sv(KEY,JSON.stringify(S))}
+function fresh(){return {screen:'intro',qi:0,answers:{},other:{},orders:{},started:null}}
+function visible(q){if(q.id==='Q25'){var a=S.answers.Q24;return a===1||a===2}return true}
+function nextIdx(i){for(var k=i+1;k<Q.length;k++){if(visible(Q[k]))return k}return -1}
+function prevIdx(i){for(var k=i-1;k>=0;k--){if(visible(Q[k]))return k}return -1}
+function optsFor(q){
+  var base=q.id==='Q2'?q.opts.filter(function(o){return o.region===S.answers.Q1}):q.opts;
+  if(!q.rand)return base;
+  var key=q.id+'|'+(q.id==='Q2'?S.answers.Q1:'');
+  if(!S.orders[key]){
+    var free=base.filter(function(o){return o.code<97}), anc=base.filter(function(o){return o.code>=97});
+    S.orders[key]=shuffle(free).concat(anc).map(function(o){return o.code});save();
+  }
+  return S.orders[key].map(function(c){return base.filter(function(o){return o.code===c})[0]});
+}
+function gridOrder(q){
+  if(!S.orders.Q16){
+    var keys=shuffle(q.rows.map(function(r,i){return String(i)}));
+    keys.splice(Math.floor(Math.random()*(keys.length+1)),0,'ATTN');
+    S.orders.Q16=keys;save();
+  }
+  return S.orders.Q16;
+}
+function rowText(q,k){return k==='ATTN'?'For quality purposes, please select Weak for this row':q.rows[Number(k)]}
+function scaleLabel(q,c){return q.scale.filter(function(s){return s.code===c})[0].label}
+function valid(q){
+  var a=S.answers[q.id];
+  if(q.type==='open')return true;
+  if(q.type==='single'){
+    if(a==null)return false;
+    var o=q.opts.filter(function(x){return x.code===a})[0];
+    if(o&&o.other&&q.otherText&&!(S.other[q.id]||'').trim())return false;
+    return true;
+  }
+  if(q.type==='multi'){
+    if(!a||!a.length)return false;
+    var oo=q.opts.filter(function(x){return x.other&&a.indexOf(x.code)>-1})[0];
+    if(oo&&q.otherText&&!(S.other[q.id]||'').trim())return false;
+    return true;
+  }
+  if(q.type==='grid'){
+    if(!a)return false;
+    return gridOrder(q).every(function(k){return a[k]!=null});
+  }
+  return false;
+}
+/* ---------- rendering ---------- */
+function setBar(p){$('brandbar').style.display=(p==null)?'flex':'none';if(p==null){$('barwrap').style.display='none';return}$('barwrap').style.display='block';$('bar').style.width=Math.round(p*100)+'%'}
+function paras(arr){return arr.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')}
+function screenIntro(){
+  setBar(null);
+  $('app').innerHTML='<h1>Welcome</h1>'+paras(SPEC.intro.slice(0,-1))+'<p><b>'+esc(SPEC.intro[SPEC.intro.length-1])+'</b></p><div class="nav"><span></span><button class="btn" id="start">Next</button></div>';
+  $('start').onclick=function(){S.screen='q';S.qi=0;S.started=S.started||Date.now();save();render();window.scrollTo(0,0)};
+}
+function screenText(title,arr){setBar(null);$('app').innerHTML=(title?'<h1>'+esc(title)+'</h1>':'')+paras(arr)}
+function render(){
+  if(!S||S.screen==='intro')return screenIntro();
+  var q=Q[S.qi];
+  setBar((S.qi+1)/TOTAL);
+  var h='<p class="eyebrow">'+esc(q.section)+'</p>';
+  h+='<h2>'+esc(q.text)+'</h2>';
+  if(q.def)h+='<div class="def">'+esc(q.def)+'</div>';
+  if(q.type==='single'||q.type==='multi')h+=renderOpts(q);
+  else if(q.type==='grid')h+=renderGrid(q);
+  else h+='<textarea id="open" maxlength="2000" aria-label="Your answer">'+esc(S.answers[q.id]||'')+'</textarea>';
+  var canBack=q.n>=2&&q.n<=7;
+  h+='<div class="msg" id="msg"></div><div class="nav"><button class="ghost'+(canBack?'':' hide')+'" id="back"'+(canBack?'':' disabled')+'>Back</button><button class="btn" id="next"'+(valid(q)?'':' disabled')+'>'+(nextIdx(S.qi)<0?'Submit':'Next')+'</button></div>';
+  $('app').innerHTML=h;
+  bind(q);
+}
+function renderOpts(q){
+  var multi=q.type==='multi', a=S.answers[q.id], h='<div class="opts">';
+  optsFor(q).forEach(function(o){
+    var sel=multi?(a&&a.indexOf(o.code)>-1):a===o.code;
+    h+='<label class="opt'+(multi?'':' radio')+(sel?' sel':'')+'"><input type="'+(multi?'checkbox':'radio')+'" name="'+q.id+'" value="'+o.code+'"'+(sel?' checked':'')+'><div class="marker"></div><span>'+esc(o.label)+'</span></label>';
+    if(sel&&o.other&&q.otherText)h+='<div class="spec"><input type="text" id="oth" maxlength="200" aria-label="Please specify" value="'+esc(S.other[q.id]||'')+'"></div>';
+  });
+  return h+'</div>';
+}
+function renderGrid(q){
+  var ans=S.answers[q.id]||{}, order=gridOrder(q), h='';
+  order.forEach(function(k,i){
+    var op=(openRow===i), c=ans[k];
+    h+='<div class="acc'+(op?' open':'')+'"><button type="button" class="acc-h" data-row="'+i+'"><span>'+esc(rowText(q,k))+'</span><span class="chip'+(c!=null?' done':'')+'">'+(c!=null?esc(scaleLabel(q,c)):'Select')+'</span></button>';
+    if(op){
+      h+='<div class="acc-b">';
+      q.scale.forEach(function(s){
+        if(s.code===99)h+='<div class="sep"></div>';
+        h+='<label class="sc'+(c===s.code?' sel':'')+'"><input type="radio" name="g'+k+'" data-k="'+k+'" value="'+s.code+'"'+(c===s.code?' checked':'')+'><span>'+esc(s.label)+'</span></label>';
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  return h;
+}
+function bind(q){
+  var next=$('next'), back=$('back'), msg=$('msg');
+  function refresh(){next.disabled=!valid(q)}
+  if(q.type==='open'){var t=$('open');t.oninput=function(){S.answers[q.id]=t.value;save()}}
+  var oth=$('oth');if(oth)oth.oninput=function(){S.other[q.id]=oth.value;save();refresh()};
+  var inputs=document.querySelectorAll('.opt input');
+  Array.prototype.forEach.call(inputs,function(inp){
+    inp.onchange=function(){
+      var code=Number(inp.value), o=q.opts.filter(function(x){return x.code===code})[0];
+      if(q.type==='single'){
+        S.answers[q.id]=code;
+        if(q.id==='Q1')delete S.answers.Q2;
+        if(q.id==='Q24'&&!(code===1||code===2)){delete S.answers.Q25}
+      }else{
+        var cur=(S.answers[q.id]||[]).slice(), i=cur.indexOf(code);
+        if(inp.checked){
+          if(o.exclusive)cur=[code];
+          else{
+            cur=cur.filter(function(c){var x=q.opts.filter(function(y){return y.code===c})[0];return !(x&&x.exclusive)});
+            if(q.max&&cur.length>=q.max){inp.checked=false;msg.textContent='Please select no more than '+(q.max===3?'three':q.max)+' options.';return}
+            cur.push(code);
+          }
+        }else if(i>-1)cur.splice(i,1);
+        S.answers[q.id]=cur;
+        if(!cur.some(function(c){var x=q.opts.filter(function(y){return y.code===c})[0];return x&&x.other}))delete S.other[q.id];
+      }
+      save();render();
+      var f=$('oth');if(f)f.focus();
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.acc-h'),function(b){
+    b.onclick=function(){var i=Number(b.getAttribute('data-row'));openRow=(openRow===i?-1:i);render()};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.acc-b input'),function(inp){
+    inp.onchange=function(){
+      var order=gridOrder(q), k=inp.getAttribute('data-k');
+      S.answers.Q16=S.answers.Q16||{};S.answers.Q16[k]=Number(inp.value);
+      var cur=order.indexOf(k), nx=-1;
+      for(var j=1;j<=order.length;j++){var idx=(cur+j)%order.length;if(S.answers.Q16[order[idx]]==null){nx=idx;break}}
+      openRow=nx;save();render();
+      var el=document.querySelector('.acc.open');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'});
+    };
+  });
+  next.onclick=function(){onNext(q)};
+  if(back&&!back.disabled)back.onclick=function(){var p=prevIdx(S.qi);if(p>=0){S.qi=p;openRow=0;save();render();window.scrollTo(0,0)}};
+}
+/* ---------- server ---------- */
+function get(action,p){
+  if(DEMO)return Promise.resolve(null);
+  var u=SCRIPT_URL+'?action='+encodeURIComponent(action);
+  Object.keys(p||{}).forEach(function(k){u+='&'+k+'='+encodeURIComponent(p[k])});
+  var ctl=('AbortController' in window)?new AbortController():null, to=setTimeout(function(){if(ctl)ctl.abort()},7000);
+  return fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(to);return r.json()}).catch(function(){clearTimeout(to);return null});
+}
+function post(payload){
+  if(DEMO){try{console.log('DEMO payload',payload)}catch(e){}return Promise.resolve()}
+  function once(){return fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})}
+  return once().catch(function(){return once()}).catch(function(){});
+}
+function payload(status,reason){
+  return {action:'submit',ref:REF,source:SOURCE,status:status,reason:reason||'',
+    durationSec:S.started?Math.round((Date.now()-S.started)/1000):'',answers:S.answers,other:S.other};
+}
+function finish(status,reason){
+  var p=payload(status,reason);
+  return post(p).then(function(){
+    rm(KEY);
+    if(!IS_TEST)sv(DONEKEY,'1');
+    S=null;
+    if(status==='Complete')screenText('',SPEC.end);else screenText('',SPEC.screen);
+    window.scrollTo(0,0);
+  });
+}
+function onNext(q){
+  if(busy||!valid(q))return;
+  var o=(q.type==='single')?q.opts.filter(function(x){return x.code===S.answers[q.id]})[0]:null;
+  if(o&&o.screenout){busy=true;return finish('Disqualified',q.id+' = '+o.label).then(function(){busy=false})}
+  var go=function(){
+    var n=nextIdx(S.qi);
+    if(n<0){busy=true;$('next').disabled=true;return finish('Complete','').then(function(){busy=false})}
+    S.qi=n;openRow=0;save();render();window.scrollTo(0,0);
+  };
+  if(q.id==='Q6'&&o&&!DEMO){
+    busy=true;$('next').disabled=true;
+    return get('checkQuota',{ind:o.code}).then(function(r){
+      busy=false;
+      if(r&&r.full){busy=true;return finish('OverQuota','Q6 quota full: '+o.label).then(function(){busy=false})}
+      go();
+    });
+  }
+  go();
+}
+/* ---------- init ---------- */
+function init(){
+  if(!REF){setBar(null);$('app').innerHTML='<p>This survey link is not valid. Please use the link you were sent.</p>';return}
+  var used=function(){screenText('',['This survey link has already been used and can no longer be opened.','Thank you for your interest.'])};
+  if(ld(DONEKEY)&&!IS_TEST)return used();
+  var start=function(){
+    var raw=ld(KEY);
+    try{S=raw?JSON.parse(raw):null}catch(e){S=null}
+    if(!S||!S.answers)S=fresh();
+    if(!ld(OPENKEY)){sv(OPENKEY,'1');if(!IS_TEST)get('open')}
+    render();
+  };
+  if(IS_TEST||DEMO)return start();
+  get('checkLock',{ref:REF}).then(function(r){
+    if(r&&r.used){sv(DONEKEY,'1');return used()}
+    start();
+  });
+}
+init();
+})();
+</script>
+</body>
+</html>
